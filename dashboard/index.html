@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello Git · Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="/css/dashboard.css">
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <img src="/assets/logo.png" alt="Hello Git Logo">
+    <h2>Sign in to Hello Git</h2>
+    <input id="usernameInput" placeholder="Username">
+    <input id="emailInput" placeholder="Email">
+    <button onclick="handleLogin()">Continue</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+  <div class="header">
+    <div class="header-left">
+      <img src="/assets/logo.png" alt="Hello Git Logo">
+      <strong>Hello Git</strong>
+    </div>
+    <div id="clock"></div>
+  </div>
+
+  <div class="container">
+    <div class="grid">
+
+      <div class="card">
+        <h3>🔥 Trending Repositories</h3>
+        <div class="repo"><b>hello-git/learn-git</b><span>Learn Git from scratch</span></div>
+        <div class="repo"><b>hello-git/git-playground</b><span>Practice commands safely</span></div>
+        <div class="repo"><b>hello-git/git-quiz</b><span>Earn certificates</span></div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h3>📰 Latest News</h3>
+          <div class="news-box active">🎉 Git Quiz Certificates Released</div>
+          <div class="news-box">🎥 New GitHub Video Guides Added</div>
+          <div class="news-box">✨ Dashboard UI Upgraded</div>
+        </div>
+
+        <br>
+
+        <div class="card">
+          <h3>📊 Your Stats</h3>
+          <div class="stats">
+            <div class="stat"><b id="userName"></b><span>User</span></div>
+            <div class="stat"><b id="timeSpent">0 min</b><span>Total Time</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUME LEARNING -->
+<section class="card resume-card">
+  <div class="resume-left">
+    <h3>▶ Resume Learning</h3>
+    <p id="resumeText">Continue where you left off</p>
+    <button class="resume-btn" onclick="resumeLearning()">
+      Resume
+    </button>
+  </div>
+  <div class="resume-right">
+    <div class="pulse-ring"></div>
+    <div class="resume-icon">📘</div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="card achievements-card">
+  <h3>🏆 Achievements</h3>
+
+  <div class="streaks">
+
+    <div class="streak locked" id="streakBeginner">
+      <div class="icon">🌱</div>
+      <b>Beginner Streak</b>
+      <span>15 Minutes</span>
+    </div>
+
+    <div class="streak locked" id="streakHot">
+      <div class="icon">🔥</div>
+      <b>Hot Streak</b>
+      <span>30 Minutes</span>
+    </div>
+
+    <div class="streak locked" id="streakMaster">
+      <div class="icon">🧠</div>
+      <b>Master Streak</b>
+      <span>1 Hour</span>
+    </div>
+
+    <div class="streak locked" id="streakHotMaster">
+      <div class="icon">🚀</div>
+      <b>Hot Master</b>
+      <span>2 Hours</span>
+    </div>
+
+  </div>
+
+  <p class="streak-hint" id="streakHint"></p>
+</section>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    © Hello Git · Learn Git the Professional Way
+  </div>
+</div>
+
+<script>
+const loginScreen=document.getElementById("loginScreen");
+const dashboard=document.getElementById("dashboard");
+const userName=document.getElementById("userName");
+const timeSpent=document.getElementById("timeSpent");
+const clock=document.getElementById("clock");
+
+const u=localStorage.getItem("hellogitusername");
+const e=localStorage.getItem("hellogitemail");
+if(u && e) showDashboard();
+
+function handleLogin(){
+  const u=document.getElementById("usernameInput").value.trim();
+  const e=document.getElementById("emailInput").value.trim();
+  if(!u||!e) return alert("All fields required");
+  localStorage.setItem("hellogitusername",u);
+  localStorage.setItem("hellogitemail",e);
+  showDashboard();
+}
+function showDashboard(){
+  loginScreen.style.display="none";
+  dashboard.style.display="block";
+  userName.innerText=localStorage.getItem("hellogitusername");
+}
+
+setInterval(()=>clock.innerText=new Date().toLocaleTimeString(),1000);
+
+function updateTimeSpent(){
+  const sec=parseInt(localStorage.getItem("hellogit_total_seconds")||"0");
+  const min=Math.floor(sec/60);
+  const hr=Math.floor(min/60);
+  timeSpent.innerText=hr>0?`${hr}h ${min%60}m`:`${min} min`;
+}
+updateTimeSpent();
+setInterval(updateTimeSpent,5000);
+
+const news=document.querySelectorAll(".news-box");
+let i=0;
+setInterval(()=>{
+  news.forEach(n=>n.classList.remove("active"));
+  i=(i+1)%news.length;
+  news[i].classList.add("active");
+},4000);
+</script>
+<script>
+function resumeLearning(){
+ // const last=localStorage.getItem("hellogit_last_page") || "docs.html";
+ // window.location.href=last;
+
+  window.location.href="/docs";
+}
+
+/* STREAK LOGIC */
+function updateStreaks(){
+  const sec=parseInt(localStorage.getItem("hellogit_total_seconds")||"0");
+
+  const beginner=900;   // 15 min
+  const hot=1800;       // 30 min
+  const master=3600;    // 1 hr
+  const hotmaster=7200; // 2 hr
+
+  const hint=document.getElementById("streakHint");
+
+  function unlock(id){
+    document.getElementById(id).classList.remove("locked");
+    document.getElementById(id).classList.add("unlocked");
+  }
+
+  if(sec>=beginner) unlock("streakBeginner");
+  if(sec>=hot) unlock("streakHot");
+  if(sec>=master) unlock("streakMaster");
+  if(sec>=hotmaster) unlock("streakHotMaster");
+
+  if(sec<hot){
+    hint.innerText=`You are on Beginner Streak 🌱
+Spend ${hot-sec} more seconds to unlock 🔥 Hot Streak`;
+  }else if(sec<master){
+    hint.innerText=`🔥 Hot Streak active!
+${master-sec} seconds left for 🧠 Master Streak`;
+  }else if(sec<hotmaster){
+    hint.innerText=`🧠 Master unlocked!
+${hotmaster-sec} seconds left for 🚀 Hot Master`;
+  }else{
+    hint.innerText=`🚀 Hot Master achieved! You are a Git Beast`;
+  }
+}
+
+updateStreaks();
+setInterval(updateStreaks,5000);
+</script>
+
+
+<script src="js/time-track.js"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello Git • Video Learning</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* =====================
+   THEME VARIABLES
+===================== */
+:root {
+  --bg: #0b0f19;
+  --card: #121829;
+  --text: #e6e8ef;
+  --muted: #9aa4bf;
+  --accent: #6cf2c2;
+  --border: rgba(255,255,255,0.08);
+}
+
+.light {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #121212;
+  --muted: #555;
+  --accent: #0d6efd;
+  --border: rgba(0,0,0,0.1);
+}
+
+/* =====================
+   BASE
+===================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  padding: 30px;
+  transition: background .3s, color .3s;
+}
+
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.toggle {
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+}
+
+/* =====================
+   VIDEO CARD
+===================== */
+.video-card {
+  background: linear-gradient(
+    180deg,
+    rgba(255,255,255,0.05),
+    rgba(255,255,255,0)
+  );
+  border: 1px solid var(--border);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-bottom: 30px;
+  transition: transform .3s;
+}
+
+.video-card:hover {
+  transform: translateY(-6px);
+}
+
+/* =====================
+   VIDEO
+===================== */
+.video {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* =====================
+   CONTENT
+===================== */
+.badges {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.badge {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #000;
+}
+
+.title {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.meta {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.desc {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+/* =====================
+   FOOTER
+===================== */
+.footer {
+  text-align: center;
+  margin-top: 40px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* =====================
+   RESPONSIVE
+===================== */
+@media(max-width:768px){
+  body { padding: 20px; }
+  .header h1 { font-size: 22px; }
+  .title { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HEADER -->
+<div class="header">
+  <h1>🎥 Learn Git with Videos</h1>
+  <button class="toggle" onclick="toggleTheme()">🌗 Theme</button>
+</div>
+
+<!-- VIDEO CARD -->
+<div class="video-card">
+  <div class="video">
+    <iframe width="560" height="315" 
+    src="https://www.youtube.com/embed/2ReR1YJrNOM?si=KikMym6WgpOh8q4d" 
+    title="YouTube video player" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    referrerpolicy="strict-origin-when-cross-origin" 
+    allowfullscreen></iframe>
+  </div>
+
+  <div class="badges">
+    <span class="badge">What is Git</span>
+    <span class="badge">Introduction</span>
+  </div>
+
+  <div class="title">What is Git? Explained</div>
+  <div class="meta">
+    Author: Programming with Mosh  • Source: YouTube
+  </div>
+
+  <div class="desc">
+    This video gives a complete beginner-friendly explanation of Git , Covers topic what is Git,what is version control, why use Git, 
+  </div>
+</div>
+
+<!-- VIDEO CARD -->
+<div class="video-card">
+  <div class="video">
+    <iframe 
+    width="560" 
+    height="315" 
+    src="https://www.youtube.com/embed/8JJ101D3knE?si=mqa02Qlk-FftcKSr" 
+    title="YouTube video player" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    referrerpolicy="strict-origin-when-cross-origin" 
+    allowfullscreen></iframe>
+  </div>
+
+  <div class="badges">
+    <span class="badge">Basic Topics</span>
+    <span class="badge">Full course</span>
+  </div>
+
+  <div class="title">Git Basics - Full Course</div>
+  <div class="meta">
+    Author: Programming with Mosh • Source: YouTube
+  </div>
+
+  <div class="desc">
+    Learn how Git commands work in this full course. 
+    Covers topics such as git init, git clone, git add, git commit, git push, git pull, git branch, git merge, and more.
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Videos are embedded from YouTube and belong to their respective creators.<br>
+  Hello Git is an educational platform.
+</div>
+
+</div>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>

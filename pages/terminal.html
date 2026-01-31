@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Hello Git – Interactive Git Terminal</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  background: #0b1220;
+  color: #e6edf3;
+  font-family: monospace;
+  margin: 0;
+  padding: 0;
+}
+
+.terminal {
+  max-width: 900px;
+  margin: 40px auto;
+  background: #020617;
+  border-radius: 8px;
+  box-shadow: 0 0 30px rgba(0,0,0,.6);
+  padding: 20px;
+}
+
+.header {
+  color: #38bdf8;
+  margin-bottom: 10px;
+}
+
+.output {
+  min-height: 300px;
+  white-space: pre-wrap;
+}
+
+.prompt {
+  display: flex;
+  align-items: center;
+}
+
+.prompt span {
+  color: #22c55e;
+}
+
+.prompt input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #e6edf3;
+  font-family: monospace;
+  font-size: 16px;
+  flex: 1;
+  margin-left: 6px;
+}
+.hint {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-top: 10px;
+}
+.explain {
+  color: #facc15;
+}
+.error {
+  color: #ef4444;
+}
+</style>
+</head>
+
+<body>
+
+<div class="terminal">
+  <div class="header">
+    Hello Git – Interactive Git Terminal  
+    Type a git command and press Enter
+  </div>
+
+  <div id="output" class="output">
+Welcome student 👋  
+This is a learning terminal.  
+Try commands like:
+  git init
+  git status
+  git commit
+  git push
+  git branch
+  git log
+--------------------------------------------------
+  </div>
+
+  <div class="prompt">
+    <span>student@hello-git:~$</span>
+    <input id="commandInput" autofocus autocomplete="off">
+  </div>
+
+  <div class="hint">
+    This terminal explains commands — it does NOT run real Git.
+  </div>
+</div>
+
+<script src="../js/terminal.js"></script>
+</body>
+</html>
